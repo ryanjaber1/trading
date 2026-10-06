@@ -1,0 +1,420 @@
+//@version=6
+// Revision 1.0.1: reserved parameter name corrected; compiled and chart-checked in TradingView.
+// Picture-based interpretation of the supplied six-point model, not the author's private code.
+// Run on standard 15-minute candles. Indicator only: no orders, fills, or performance claims.
+// Point labels can be drawn on historical pivots AFTER confirmation; event alerts are never backdated.
+indicator("Six Tap 15m - Structure and Midpoint", shorttitle="SixTap 15m", overlay=true,
+     max_bars_back=2000, max_boxes_count=50, max_lines_count=200, max_labels_count=300)
+
+string GS = "Structure"
+string GV = "Display and alerts"
+int majorLen = input.int(3, "Major pivot bars on each side", minval=2, maxval=12, group=GS)
+int miniLen = input.int(2, "Mini pivot bars on each side", minval=1, maxval=6, group=GS)
+bool requireTrend = input.bool(true, "Require preceding higher highs / higher lows (mirror for bears)", group=GS)
+bool tapInside = input.bool(false, "Require point 4 inside upper half of parent zone", group=GS,
+     tooltip="Off also accepts a shallow pullback ABOVE the parent zone, as described in the nested-pullback example. Point 4 must always stay beyond the midpoint and then produce a mini break of structure.")
+int stopTicks = input.int(1, "Reference stop buffer beyond point 2 (ticks)", minval=0, maxval=100, group=GS)
+int expiry = input.int(0, "Expire zone after bars from recognition (0 = off)", minval=0, maxval=1000, group=GS)
+int sweepExpiry = input.int(16, "Maximum bars from sweep to midpoint (0 = off)", minval=0, maxval=200, group=GS)
+bool showBear = input.bool(true, "Show bearish context zones", group=GV)
+bool bearAlerts = input.bool(false, "Enable bearish model alerts", group=GV,
+     tooltip="Bearish context is not a Coinbase spot short order. This indicator never places orders.")
+bool showPoints = input.bool(true, "Number the structural points (delayed pivot labels)", group=GV)
+bool showReasons = input.bool(true, "Show invalidation / expiry reasons", group=GV)
+bool showHud = input.bool(true, "Show status panel", group=GV)
+int keepHistory = input.int(12, "Retain recent zones, including ended zones", minval=4, maxval=24, group=GV)
+
+// All pattern prices use a directional coordinate: price for bulls, -price for bears.
+// Thus q1 > q2, q3 > q1, q4 > midpoint, and q5 > q3 in BOTH directions.
+type Setup
+    int dir = 1
+    int stage = 1
+    int born = na
+    int bornTime = na
+    float q1 = na
+    float q2 = na
+    float mid = na
+    float stop = na
+    float q3 = na
+    float q4 = na
+    float q5 = na
+    int b3 = na
+    int b4 = na
+    int t3 = na
+    int t4 = na
+    int t5 = na
+    int readyAt = na
+    int sweptAt = na
+    string status = "Waiting for points 3-4"
+    box zone = na
+    line entryLine = na
+    line stopLine = na
+    line targetLine = na
+    line liquidityLine = na
+    label l1 = na
+    label l2 = na
+    label l3 = na
+    label l4 = na
+    label l5 = na
+    label eventLabel = na
+
+f_tone(int d) => d == 1 ? color.teal : color.red
+f_side(int d) => d == 1 ? "Bull" : "Bear context"
+f_price(float x) => na(x) ? "-" : str.tostring(x, format.mintick)
+
+// Small pure predicates also exercised by the accompanying local acceptance checks.
+f_candidateOK(int pivotBar, int peakBar, float trough, float peak, float midpoint, float edge, bool inside) =>
+    pivotBar > peakBar and trough > midpoint and trough < peak and (not inside or trough <= edge)
+f_qualified(float cl, float lo, float peak, float trough) =>
+    cl > peak and lo > trough
+f_freshStep(bool fresh, bool departed, float lo, float protectedPrice, float midpoint) =>
+    fresh and lo > protectedPrice and (not departed or lo > midpoint)
+f_midpointKind(float lo, float hi, float midpoint) =>
+    lo > midpoint ? 0 : hi < midpoint ? -1 : 1
+f_endCode(int stage, int age, int sweepAge, int expiryBars, int sweepBars, float lo, float hi, float boundary, float midpoint, float target) =>
+    lo <= boundary ? 1 : expiryBars > 0 and age > expiryBars ? 2 : stage <= 2 and lo <= midpoint ? 3 : stage == 4 and sweepBars > 0 and sweepAge > sweepBars ? 4 : stage == 4 and hi >= target ? 5 : 0
+
+f_point(int t, float p, string pointCaption, int d, bool peak, string note) =>
+    label.new(t, p, pointCaption, xloc=xloc.bar_time,
+         style=(d == 1 ? peak : not peak) ? label.style_label_down : label.style_label_up,
+         color=color.new(f_tone(d), 85), textcolor=f_tone(d), size=size.small, tooltip=note)
+
+method endSetup(Setup s, string reason, bool observed) =>
+    s.stage := 0
+    s.status := reason
+    box.set_right(s.zone, time_close)
+    box.set_border_color(s.zone, observed ? f_tone(s.dir) : color.new(color.gray, 65))
+    box.set_bgcolor(s.zone, color.new(observed ? f_tone(s.dir) : color.gray, 94))
+    if showReasons and not observed
+        s.eventLabel := label.new(time, s.dir * s.mid, reason, xloc=xloc.bar_time,
+             style=label.style_label_left, color=color.new(color.gray, 80), textcolor=color.silver, size=size.tiny)
+
+method dispose(Setup s) =>
+    box.delete(s.zone)
+    line.delete(s.entryLine)
+    line.delete(s.stopLine)
+    line.delete(s.targetLine)
+    line.delete(s.liquidityLine)
+    label.delete(s.l1)
+    label.delete(s.l2)
+    label.delete(s.l3)
+    label.delete(s.l4)
+    label.delete(s.l5)
+    label.delete(s.eventLabel)
+
+method extendLevels(Setup s) =>
+    box.set_right(s.zone, time_close)
+    if not na(s.entryLine)
+        line.set_x2(s.entryLine, time_close)
+        line.set_x2(s.stopLine, time_close)
+        line.set_x2(s.targetLine, time_close)
+        line.set_x2(s.liquidityLine, time_close)
+
+// Confirmed, alternating pivots: consecutive same-kind pivots replace only with a more extreme one.
+// Dual high/low pivot bars are skipped because their internal order is unknown from OHLC.
+f_addPivot(array<float> vals, array<int> bars, array<int> stamps, array<int> kinds,
+     float value, int b, int t, int kind) =>
+    int n = array.size(vals)
+    if n == 0
+        array.push(vals, value)
+        array.push(bars, b)
+        array.push(stamps, t)
+        array.push(kinds, kind)
+    else if b > array.get(bars, n - 1)
+        int lastKind = array.get(kinds, n - 1)
+        if kind == lastKind
+            if kind * value > kind * array.get(vals, n - 1)
+                array.set(vals, n - 1, value)
+                array.set(bars, n - 1, b)
+                array.set(stamps, n - 1, t)
+        else
+            array.push(vals, value)
+            array.push(bars, b)
+            array.push(stamps, t)
+            array.push(kinds, kind)
+    if array.size(vals) > 12
+        array.shift(vals)
+        array.shift(bars)
+        array.shift(stamps)
+        array.shift(kinds)
+    array.size(vals)
+
+// Check the completed history between point 2 and recognition in chronological order.
+// The initial departure candle can originate inside the zone; later midpoint visits consume freshness.
+f_fresh(int d, int offset, float edge, float midpoint, float protectedPrice) =>
+    bool departed = false
+    bool fresh = true
+    if offset > 0
+        for j = offset - 1 to 0
+            float lo = d == 1 ? low[j] : -high[j]
+            fresh := f_freshStep(fresh, departed, lo, protectedPrice, midpoint)
+            if d * close[j] > edge
+                departed := true
+    fresh and departed
+
+float pH = ta.pivothigh(high, majorLen, majorLen)
+float pL = ta.pivotlow(low, majorLen, majorLen)
+float mH = ta.pivothigh(high, miniLen, miniLen)
+float mL = ta.pivotlow(low, miniLen, miniLen)
+var array<float> pivots = array.new<float>()
+var array<int> pivotBars = array.new<int>()
+var array<int> pivotTimes = array.new<int>()
+var array<int> pivotKinds = array.new<int>()
+var array<Setup> setups = array.new<Setup>()
+var int usedBullOrigin = na
+var int usedBearOrigin = na
+var string lastEvent = "Waiting for a confirmed trend and break of structure"
+var float lastEntry = na
+var float lastStop = na
+var float lastTarget = na
+var float lastRR = na
+bool bullReady = false
+bool bearReady = false
+bool bullTouch = false
+bool bearTouch = false
+bool bullSweep = false
+bool bearSweep = false
+bool invalidated = false
+float eventEntry = na
+float eventStop = na
+float eventTarget = na
+
+if barstate.isconfirmed
+    if not na(pH) and na(pL)
+        f_addPivot(pivots, pivotBars, pivotTimes, pivotKinds, pH, bar_index - majorLen, time[majorLen], 1)
+    else if not na(pL) and na(pH)
+        f_addPivot(pivots, pivotBars, pivotTimes, pivotKinds, pL, bar_index - majorLen, time[majorLen], -1)
+
+    // Process already-known zones first. A new zone cannot consume an earlier event on its discovery bar.
+    int count = array.size(setups)
+    if count > 0
+        for i = count - 1 to 0
+            Setup s = array.get(setups, i)
+            if s.stage > 0
+                s.extendLevels()
+                float hi = s.dir == 1 ? high : -low
+                float lo = s.dir == 1 ? low : -high
+                float cl = s.dir * close
+                float miniPeak = s.dir == 1 ? mH : -mL
+                float miniTrough = s.dir == 1 ? mL : -mH
+                int pivotBar = bar_index - miniLen
+                bool dualMini = not na(mH) and not na(mL)
+                int sweepAge = na(s.sweptAt) ? 0 : bar_index - s.sweptAt
+                int endCode = f_endCode(s.stage, bar_index - s.born, sweepAge, expiry, sweepExpiry, lo, hi, s.q2, s.mid, s.q5)
+                string ended = ""
+                // Invalidation wins if both the midpoint and protected point 2 occur in one candle.
+                if endCode == 1
+                    ended := "Point 2 touched / broken"
+                else if endCode == 2
+                    ended := "Zone expired"
+                else if endCode == 3
+                    ended := "50% used before liquidity qualified"
+                else if endCode == 4
+                    ended := "Sweep-to-midpoint timeout"
+                else if endCode == 5
+                    // Conservative when target and midpoint occur on the same later candle.
+                    ended := "Target revisited before midpoint"
+
+                if ended != ""
+                    s.endSetup(ended, false)
+                    invalidated := invalidated or s.dir == 1 or bearAlerts
+                    lastEvent := f_side(s.dir) + ": " + ended
+                else if s.stage <= 2
+                    // Candidate point 4 is tied to ONE preceding point 3.
+                    if not na(s.q4) and lo < s.q4
+                        s.q4 := na
+                        s.b4 := na
+                        s.stage := 1
+                        s.status := "Candidate 4 swept before mini BOS"
+                    if na(s.q4) and not dualMini
+                        if not na(miniPeak) and pivotBar >= s.born and miniPeak > s.q1 and (na(s.q3) or miniPeak > s.q3)
+                            s.q3 := miniPeak
+                            s.b3 := pivotBar
+                            s.t3 := time[miniLen]
+                        if not na(miniTrough) and not na(s.b3) and f_candidateOK(pivotBar, s.b3, miniTrough, s.q3, s.mid, s.q1, tapInside)
+                            s.q4 := miniTrough
+                            s.b4 := pivotBar
+                            s.t4 := time[miniLen]
+                            s.q5 := s.q3
+                            s.t5 := s.t3
+                            // Preserve all highs/lows AFTER the actual point-4 bar, including its confirmation delay.
+                            for j = miniLen - 1 to 0
+                                float after4 = s.dir == 1 ? high[j] : -low[j]
+                                if after4 > s.q5
+                                    s.q5 := after4
+                                    s.t5 := time[j]
+                            s.stage := 2
+                            s.status := "Point 4 candidate: needs close beyond 3"
+                    if not na(s.q4) and hi > s.q5
+                        s.q5 := hi
+                        s.t5 := time
+                    // Discovery and qualification may coincide; sweep/touch must occur on a later bar.
+                    if not na(s.q4) and f_qualified(cl, lo, s.q3, s.q4)
+                        s.stage := 3
+                        s.readyAt := bar_index
+                        s.status := "READY: liquidity qualified; 50% still fresh"
+                        color tone = f_tone(s.dir)
+                        s.entryLine := line.new(time, s.dir * s.mid, time_close, s.dir * s.mid, xloc=xloc.bar_time, color=tone, style=line.style_dashed, width=2)
+                        s.stopLine := line.new(time, s.dir * s.stop, time_close, s.dir * s.stop, xloc=xloc.bar_time, color=color.red)
+                        s.targetLine := line.new(time, s.dir * s.q5, time_close, s.dir * s.q5, xloc=xloc.bar_time, color=color.green)
+                        s.liquidityLine := line.new(time, s.dir * s.q4, time_close, s.dir * s.q4, xloc=xloc.bar_time, color=color.orange, style=line.style_dotted)
+                        if showPoints
+                            s.l3 := f_point(s.t3, s.dir * s.q3, "3", s.dir, true, "Confirmed mini swing. Its break qualifies point 4 as liquidity.")
+                            s.l4 := f_point(s.t4, s.dir * s.q4, "4", s.dir, false, "Liquidity low/high. This label is added only AFTER the close beyond point 3.")
+                            s.l5 := f_point(s.t5, s.dir * s.q5, "5", s.dir, true, "Running target extreme. It freezes immediately BEFORE the first sweep candle.")
+                else
+                    if s.stage == 3
+                        if lo < s.q4
+                            // Do not incorporate the sweep candle's high into the pre-sweep target.
+                            s.stage := 4
+                            s.sweptAt := bar_index
+                            s.status := "Swept point 4: waiting for 50%"
+                            lastEvent := f_side(s.dir) + ": liquidity swept; target frozen"
+                        else if hi > s.q5
+                            s.q5 := hi
+                            s.t5 := time
+                            line.set_y1(s.targetLine, s.dir * s.q5)
+                            line.set_y2(s.targetLine, s.dir * s.q5)
+                            if showPoints
+                                label.set_xy(s.l5, s.t5, s.dir * s.q5)
+                    int midpointKind = f_midpointKind(lo, hi, s.mid)
+                    if s.stage == 4 and midpointKind != 0
+                        if midpointKind == -1
+                            s.endSetup("Gapped past midpoint; no observed touch", false)
+                            invalidated := invalidated or s.dir == 1 or bearAlerts
+                            lastEvent := f_side(s.dir) + ": gap through midpoint"
+                        else
+                            // This is an observed range touch, never a simulated execution or win.
+                            bool alreadyReported = s.dir == 1 ? bullTouch : bearTouch
+                            s.endSetup(alreadyReported ? "Overlapping midpoint consumed" : "6: midpoint touch observed", true)
+                            if not alreadyReported
+                                s.eventLabel := f_point(time, s.dir * s.mid, s.dir == 1 ? "6\n50% touched" : "6\nBear context", s.dir, false,
+                                     "Observed at candle close. Entry reference: " + f_price(s.dir * s.mid) + " | stop: " + f_price(s.dir * s.stop) + " | target: " + f_price(s.dir * s.q5) + ". Not a fill, order, or confirmation of profit.")
+                                bullTouch := bullTouch or s.dir == 1
+                                bearTouch := bearTouch or s.dir == -1
+                                lastEntry := s.dir * s.mid
+                                lastStop := s.dir * s.stop
+                                lastTarget := s.dir * s.q5
+                                lastRR := (s.q5 - s.mid) / (s.mid - s.stop)
+                                eventEntry := lastEntry
+                                eventStop := lastStop
+                                eventTarget := lastTarget
+                                lastEvent := f_side(s.dir) + ": midpoint touch observed (not a fill)"
+
+    // The last FOUR alternating major pivots define prior context AND the exact point-1/2 leg.
+    int n = array.size(pivots)
+    if n >= 4
+        int d = -array.get(pivotKinds, n - 1)
+        float q1 = d * array.get(pivots, n - 2)
+        float q2 = d * array.get(pivots, n - 1)
+        float prior1 = d * array.get(pivots, n - 4)
+        float prior2 = d * array.get(pivots, n - 3)
+        int b1 = array.get(pivotBars, n - 2)
+        int b2 = array.get(pivotBars, n - 1)
+        int used = d == 1 ? usedBullOrigin : usedBearOrigin
+        bool trend = not requireTrend or (q1 > prior1 and q2 > prior2)
+        bool broken = d * close > q1
+        int offset = bar_index - b2
+        if (d == 1 or showBear) and broken and (na(used) or used != b2) and b2 > b1 and q1 > q2
+            if d == 1
+                usedBullOrigin := b2
+            else
+                usedBearOrigin := b2
+            float mid = d * math.round_to_mintick(d * ((q1 + q2) * 0.5))
+            bool fresh = false
+            if offset > 0 and offset <= 1000
+                fresh := f_fresh(d, offset, q1, mid, q2)
+            if trend and fresh and mid > q2 and mid < q1 and q1 - q2 >= 4 * syminfo.mintick
+                // Keep the two most recent structural zones per direction; older ones are retired explicitly.
+                int activeCount = 0
+                int total = array.size(setups)
+                if total > 0
+                    for k = total - 1 to 0
+                        Setup prior = array.get(setups, k)
+                        if prior.dir == d and prior.stage > 0
+                            activeCount += 1
+                            if activeCount >= 2
+                                prior.endSetup("Superseded by two newer zones", false)
+                Setup s = Setup.new()
+                s.dir := d
+                s.born := bar_index
+                s.bornTime := time
+                s.q1 := q1
+                s.q2 := q2
+                s.mid := mid
+                s.stop := q2 - stopTicks * syminfo.mintick
+                s.zone := box.new(time, math.max(d * q1, d * q2), time_close, math.min(d * q1, d * q2), xloc=xloc.bar_time,
+                     border_color=color.new(f_tone(d), 35), bgcolor=color.new(f_tone(d), 90))
+                if showPoints
+                    s.l1 := f_point(array.get(pivotTimes, n - 2), d * q1, "1", d, true, "Point 1 of this exact structural leg. Pivot label added only when the zone is recognized.")
+                    s.l2 := f_point(array.get(pivotTimes, n - 1), d * q2, "2", d, false, "Protected point 2 follows point 1. A touch/breach retires this setup.")
+                array.push(setups, s)
+                lastEvent := f_side(d) + ": new zone; waiting for qualified liquidity"
+            else if not trend
+                lastEvent := f_side(d) + ": BOS skipped; prior trend not established"
+            else if not fresh
+                lastEvent := f_side(d) + ": BOS skipped; zone already used / history unavailable"
+
+    // Aggregate after supersession: never alert READY for a setup retired on this same candle.
+    bool selectedPlan = false
+    int finalCount = array.size(setups)
+    if finalCount > 0
+        for k = finalCount - 1 to 0
+            Setup s = array.get(setups, k)
+            bool readyNow = s.stage == 3 and s.readyAt == bar_index
+            bool sweepNow = s.sweptAt == bar_index and (s.stage == 4 or s.status == "6: midpoint touch observed")
+            bullReady := bullReady or (readyNow and s.dir == 1)
+            bearReady := bearReady or (readyNow and s.dir == -1)
+            bullSweep := bullSweep or (sweepNow and s.dir == 1)
+            bearSweep := bearSweep or (sweepNow and s.dir == -1)
+            if readyNow and not bullTouch and not bearTouch and not selectedPlan
+                selectedPlan := true
+                lastEntry := s.dir * s.mid
+                lastStop := s.dir * s.stop
+                lastTarget := s.dir * s.q5
+                lastRR := (s.q5 - s.mid) / (s.mid - s.stop)
+                lastEvent := f_side(s.dir) + ": ready; levels available from this close"
+    if bullTouch or bearTouch
+        lastEvent := (bullTouch and bearTouch ? "Bull and bear" : bullTouch ? "Bull" : "Bear context") + ": midpoint touch observed (not a fill)"
+
+    // Prune drawings only AFTER event aggregation so retention settings cannot alter alerts.
+    while array.size(setups) > keepHistory
+        int removeAt = na
+        for k = 0 to array.size(setups) - 1
+            Setup candidate = array.get(setups, k)
+            if candidate.stage == 0
+                removeAt := k
+                break
+        if na(removeAt)
+            break
+        Setup discarded = array.remove(setups, removeAt)
+        discarded.dispose()
+
+plotshape(bullReady, title="Bull setup ready now", style=shape.circle, location=location.belowbar, color=color.teal, size=size.tiny, text="READY")
+plotshape(bearReady and showBear, title="Bear context ready now", style=shape.circle, location=location.abovebar, color=color.red, size=size.tiny, text="BEAR")
+plot(eventEntry, "Observed touch: entry reference", display=display.data_window)
+plot(eventStop, "Observed touch: stop reference", display=display.data_window)
+plot(eventTarget, "Observed touch: target reference", display=display.data_window)
+
+alertcondition(bullReady, "Bull setup READY", "Six Tap: bullish structure and liquidity qualified on {{ticker}} {{interval}}. Review the plotted midpoint, stop and target. No order was placed.")
+alertcondition(bullSweep, "Bull liquidity swept", "Six Tap: bullish liquidity swept on {{ticker}} {{interval}}. Target frozen; review whether midpoint was reached.")
+alertcondition(bullTouch, "Bull midpoint TOUCH observed", "Six Tap: midpoint touch observed on the completed {{interval}} candle for {{ticker}}. This is not a fill confirmation or an instruction to buy at the current price.")
+alertcondition(bearAlerts and bearReady, "Bear context READY", "Six Tap: bearish context qualified on {{ticker}} {{interval}}. No order was placed.")
+alertcondition(bearAlerts and bearTouch, "Bear midpoint TOUCH observed", "Six Tap: bearish midpoint touch observed on {{ticker}} {{interval}}. Context only; not a spot short order.")
+alertcondition(invalidated, "Setup invalidated", "Six Tap: a tracked setup was invalidated on {{ticker}} {{interval}}. Review the chart reason.")
+
+var table hud = table.new(position.top_right, 2, 9, bgcolor=color.new(color.black, 12), border_width=1)
+f_row(table t, int row, string key, string value, color ink) =>
+    table.cell(t, 0, row, key, text_color=color.silver, text_size=size.small, text_halign=text.align_left)
+    table.cell(t, 1, row, value, text_color=ink, text_size=size.small, text_halign=text.align_right)
+if barstate.islast and showHud
+    bool chart15 = timeframe.isminutes and timeframe.multiplier == 15
+    f_row(hud, 0, "Six Tap | picture model", "Indicator / no execution", color.aqua)
+    f_row(hud, 1, "Chart", chart15 ? "15m" : "Use a 15m standard-candle chart", chart15 ? color.white : color.orange)
+    f_row(hud, 2, "Last event", lastEvent, color.white)
+    f_row(hud, 3, "Last READY / TOUCH entry", f_price(lastEntry), color.aqua)
+    f_row(hud, 4, "Last READY / TOUCH stop / target", f_price(lastStop) + " / " + f_price(lastTarget), color.white)
+    f_row(hud, 5, "Last READY / TOUCH gross reward / risk", na(lastRR) ? "-" : str.tostring(lastRR, "#.##") + " R (before costs)", color.yellow)
+    f_row(hud, 6, "Dashed / dotted lines", "50% entry / point 4 liquidity", color.white)
+    f_row(hud, 7, "Confirmation delay", str.tostring(majorLen) + " major / " + str.tostring(miniLen) + " mini bars", color.silver)
+    f_row(hud, 8, "Scope", "15m geometry; no hourly / 1m / FVG filter", color.silver)
