@@ -5,6 +5,7 @@ import subprocess
 import sys
 
 import V19Paper as p
+from notify import costs
 
 HERE = Path(__file__).resolve().parent
 BOOK = HERE / "events.jsonl"
@@ -57,7 +58,15 @@ Last recorded event **{latest}** at {last} Eastern. [Runs](https://github.com/ry
 
 December 21, 2026 through June 30, 2027. Weekdays on the [NYSE calendar](https://www.nyse.com/markets/hours-calendars), excluding December 28 because the prior early close lacks a 3:55 p.m. candle. The workflow requests an 8:37 a.m. New York start. [GitHub schedules can be delayed or skipped](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The first check is at 9:35. Missed observations stay missing. No backfill or mixing with Windows results.
 
-The frozen V19 Python rules evaluate closed five-minute SPY candles. At most one signal per day. Each signal must be published before entry. Simulated entries use a fresh Yahoo last sale at least 60 seconds after the scheduled signal, typically about 80 seconds. The recorder rejects timestamps older than 25 seconds and observations over 45 seconds late. Minute stops take priority. The partial entry minute permits a stop using the entire range and requires the close to trade through a target. Later targets require a one-cent trade-through. Market, timed and stop fills include $0.01 adverse slippage per share. Commission is $0.0035 a share each way with a $0.35 minimum per order, plus $20.60 per million sold rounded up to cents.
+The frozen V19 Python rules evaluate closed five-minute SPY candles. At most one signal per day. Each signal must be published before entry. Simulated entries use a fresh Yahoo last sale at least 60 seconds after the scheduled signal, typically about 80 seconds. The recorder rejects timestamps older than 25 seconds and observations over 45 seconds late. Minute stops take priority. The partial entry minute permits a stop using the entire range and requires the close to trade through a target. Later targets require a one-cent trade-through. Market, timed and stop fills include $0.01 adverse slippage per share.
+
+[GitHub alerts](https://github.com/ryanjaber1/trading/issues?q=is%3Aissue+%22SPY+V19+paper+notifications%22) mention the owner on every close. Friday reports are scheduled for 2:17 p.m. Eastern with a final partial report June 30. Later runs check for missing messages. Delivery depends on GitHub notification preferences and runner availability.
+
+## Estimated costs in USD
+
+[IBKR Pro Tiered](https://www.interactivebrokers.com/en/pricing/commissions-stocks.php), first 300,000 shares per month. Each order costs $0.0035 per share with a $0.35 minimum and 1% trade-value cap. Add clearing $0.00020 and CAT $0.000003 per share per side and 0.0735% of commissions in pass-through fees. Assume [Arca](https://www.interactivebrokers.com/en/accounts/fees/ARCAstkfee.php) liquidity removal at $0.003 per share on entry and non-target exits. Assume zero venue credit for resting targets. Sales include the [SEC fee](https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2) at $20.60 per million rounded up to cents. Use the IBKR trading activity fee holiday through December 2026 and the [2027 schedule](https://www.finra.org/sites/default/files/2024-11/NOF-IMM-EFF-FINRA-2024-019.pdf#page=6) at $0.000232 per share sold up to $11.61. Rates may change. These estimates exclude borrow, taxes and spread beyond modeled slippage.
+
+Slippage stays in fill prices. Net equals signed fill difference times shares less fees. Round gross and fees separately to cents. Profit factor divides winning net dollars by absolute losing net dollars. Zero results count as non-wins. The Windows backup and historical replay use the earlier, narrower fee model.
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V19 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
@@ -85,9 +94,15 @@ def publish(event):
 
 def record(kind, **data):
     global previous
+    if kind == "closed":
+        rows, _ = history()
+        signal = next(r for r in reversed(rows) if r["event"] == "signal")
+        if signal["observed"][:10] != p.now().date().isoformat() or signal["run"] != RUN:
+            raise ValueError("Unmatched signal")
+        data.update(costs(signal["order"], data["entry"], data["exit"], data["reason"], signal["observed"][:10]))
     row = dict(event=kind, observed=p.now().isoformat(), run=RUN, previous=previous,
                inputs=p.digest(p.encode(data)))
-    for key in ("market","received","order","slot","entry","minute","reason","exit","fees","net","intervals"):
+    for key in ("market","received","order","slot","entry","minute","reason","exit","fees","net","intervals","costs","slippage","gross_before_costs"):
         if key in data:
             row[key] = data[key]
     line = p.encode(row)+b"\n"

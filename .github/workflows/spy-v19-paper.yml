@@ -9,9 +9,12 @@ on:
   schedule:
     - cron: '37 8 * * 1-5'
       timezone: America/New_York
+    - cron: '17 14 * * 1-5'
+      timezone: America/New_York
 
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: spy-v19-paper
   cancel-in-progress: false
@@ -26,7 +29,7 @@ jobs:
         id: window
         run: |
           today=$(TZ=America/New_York date +%Y%m%d)
-          if [[ "$today" -le 20270630 ]]; then echo "active=true" >> "$GITHUB_OUTPUT"; fi
+          if [[ "$today" -le 20270702 ]]; then echo "active=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v6
         if: steps.window.outputs.active == 'true'
         with:
@@ -35,14 +38,20 @@ jobs:
         if: steps.window.outputs.active == 'true'
         env:
           PYTHONDONTWRITEBYTECODE: "1"
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+          if [[ "$SCHEDULE" == "37 8 * * 1-5" ]]; then
             python3 -u spy-v19/cloud.py schedule
-          else
+          elif [[ "$GITHUB_EVENT_NAME" != "schedule" ]]; then
             python3 -u spy-v19/cloud.py probe
           fi
+      - name: Deliver trade alerts and weekly results
+        if: always() && steps.window.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B spy-v19/notify.py
       - name: Preserve journal on failure
         if: failure()
         uses: actions/upload-artifact@v7
