@@ -1,0 +1,54 @@
+name: SPY V19 paper test
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/spy-v19-paper.yml
+      - spy-v19/*.py
+  workflow_dispatch:
+  schedule:
+    - cron: '37 8 * * 1-5'
+      timezone: America/New_York
+
+permissions:
+  contents: write
+concurrency:
+  group: spy-v19-paper
+  cancel-in-progress: false
+
+jobs:
+  forward:
+    if: github.repository == 'ryanjaber1/trading' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    steps:
+      - name: Check test window
+        id: window
+        run: |
+          today=$(TZ=America/New_York date +%Y%m%d)
+          if [[ "$today" -le 20270630 ]]; then echo "active=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v6
+        if: steps.window.outputs.active == 'true'
+        with:
+          ref: main
+      - name: Verify feeds or run forward test
+        if: steps.window.outputs.active == 'true'
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            python3 -u spy-v19/cloud.py schedule
+          else
+            python3 -u spy-v19/cloud.py probe
+          fi
+      - name: Preserve journal on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: spy-v19-journal-${{ github.run_id }}
+          path: |
+            spy-v19/events.jsonl
+            spy-v19/README.md
+          if-no-files-found: warn
