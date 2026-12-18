@@ -128,4 +128,11 @@ if __name__ == "__main__":
     import cloud
     records, _ = cloud.history()
     p = cloud.p
-    deliver(messages(records, p.now(), list(p.sessions()), p.START, p.END))
+    pending = list(messages(records, p.now(), list(p.sessions()), p.START, p.END))
+    event = os.getenv("GITHUB_EVENT_NAME")
+    if event in ("push", "workflow_dispatch"):
+        key = "test-" + (cloud.RUN if event == "workflow_dispatch" else "setup")
+        pending.append((key, f"**TEST · SPY V19 email and mobile alert** · {p.now():%Y-%m-%d %H:%M:%S} ET\n\n"
+                        "This checks the same GitHub mention used for paper trade closes and weekly reports. "
+                        "No trade occurred. Paper results are unchanged."))
+    deliver(pending)
