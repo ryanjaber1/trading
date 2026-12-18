@@ -96,6 +96,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -B spy-v22/forward.py alerts
+      - name: Send a labeled V22 notification test
+        if: steps.window.outputs.active == 'true' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[test-v22-alert]')))
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PYTHONPATH=spy-v22 python3 -B - <<'PY'
+          from forward import LINK, cloud, notify, p
+          title = "SPY V22 paper notifications"
+          thread = next((i for i in notify.bot_items("?state=all") if i["title"] == title and "pull_request" not in i), None)
+          if thread is None:
+              thread = notify.api("", dict(title=title, body=f"Forward paper test only. [Dashboard]({LINK})"))
+          path = f"/{thread['number']}/comments"
+          tag = f"<!-- spy-v22:test-{cloud.RUN} -->"
+          if not any(tag in c["body"] for c in notify.bot_items(path+"?sort=created")):
+              body = f"@ryanjaber1 **TEST · SPY V22 email and mobile alert** · {p.now():%Y-%m-%d %H:%M:%S} ET\n\nNo trade occurred. This is the thread for V22 paper closes, coverage warnings and weekly reports.\n\n[Dashboard]({LINK})\n\n{tag}"
+              print(notify.api(path,dict(body=body))["html_url"])
+          PY
       - name: Preserve journal on failure
         if: failure()
         uses: actions/upload-artifact@v7
