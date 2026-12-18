@@ -47,6 +47,7 @@ jobs:
             base=FETCH_HEAD
           else
             base=$(git commit-tree "$(git mktree </dev/null)" -m "Initialize V22 paper journal")
+            git push origin "$base:$ref"
           fi
           git worktree add --detach "$RUNNER_TEMP/results" "$base"
       - name: Verify feeds or run forward test
@@ -62,6 +63,34 @@ jobs:
           else
             python3 -u spy-v22/forward.py probe
           fi
+      - name: Verify published journal and trade costs
+        if: steps.window.outputs.active == 'true'
+        run: |
+          repo="$RUNNER_TEMP/results"
+          test "$(git -C "$repo" rev-parse HEAD)" = "$(git ls-remote --exit-code origin refs/heads/spy-v22-results | cut -f1)"
+          git -C "$repo" diff --exit-code HEAD -- spy-v22/
+          git -C "$repo" ls-files --error-unmatch spy-v22/events.jsonl spy-v22/README.md
+          PYTHONPATH=spy-v22 python3 -B - <<'PY'
+          import os
+          from pathlib import Path
+          from decimal import Decimal as D
+          from forward import cloud, finished
+          cloud.BOOK = Path(os.environ["RUNNER_TEMP"]) / "results/spy-v22/events.jsonl"
+          rows, digest = cloud.history()
+          done = finished(rows)
+          orders = {}
+          for row in rows:
+              date = row["observed"][:10]
+              if row["event"] == "signal":
+                  assert date not in orders, date
+                  orders[date] = row["order"]
+              if row["event"] == "closed":
+                  bill = cloud.costs(orders[date], row["entry"], row["exit"], row["reason"], date)
+                  assert all(row[k] == v for k, v in bill.items()), date
+                  gross, fees, slip, net = (D(str(row[k])) for k in ("gross_before_costs","fees","slippage","net"))
+                  assert gross - fees - slip == net, date
+          print(len(done), "completed sessions", len(orders), "signals", digest)
+          PY
       - name: Deliver trade alerts and weekly results
         if: always() && steps.window.outputs.active == 'true'
         env:
