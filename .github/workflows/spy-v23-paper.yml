@@ -1,0 +1,117 @@
+name: SPY V23 paper test
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/spy-v23-paper.yml
+      - spy-v23/*.py
+  workflow_dispatch:
+  schedule:
+    - cron: '43 8 * * 1-5'
+      timezone: America/New_York
+    - cron: '37 14 * * 1-5'
+      timezone: America/New_York
+
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: spy-v23-paper
+  cancel-in-progress: false
+
+jobs:
+  forward:
+    if: github.repository == 'ryanjaber1/trading' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    steps:
+      - name: Check test window
+        id: window
+        run: |
+          today=$(TZ=America/New_York date +%Y%m%d)
+          if [[ "$today" -le 20270702 ]]; then echo "active=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v6
+        if: steps.window.outputs.active == 'true'
+        with:
+          ref: main
+      - name: Check frozen rules and open the separate journal branch
+        if: steps.window.outputs.active == 'true'
+        run: |
+          echo "f72cffab8be87e2d6f5e2a3377778074f77e56799072173ebaac81bb0b0cc258  spy-v23/forward.py" | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ref=refs/heads/spy-v23-results
+          current=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$current" ]]; then
+            git fetch --depth=1 origin "$ref"
+            base=FETCH_HEAD
+          else
+            base=$(git commit-tree "$(git mktree </dev/null)" -m "Initialize V23 paper journal")
+          fi
+          git worktree add --detach "$RUNNER_TEMP/results" "$base"
+          if git fetch --depth=1 origin refs/heads/spy-v22-results; then
+            git show FETCH_HEAD:spy-v22/events.jsonl > "$RUNNER_TEMP/v22.jsonl"
+          else
+            echo "::warning::V22 comparison unavailable for this refresh"
+          fi
+      - name: Verify feeds or run forward test
+        if: steps.window.outputs.active == 'true'
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [[ "$SCHEDULE" == "43 8 * * 1-5" ]]; then
+            python3 -u spy-v23/forward.py schedule
+          elif [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            python3 -u spy-v23/forward.py refresh
+          else
+            python3 -u spy-v23/forward.py probe
+          fi
+      - name: Verify published journal and trade costs
+        if: steps.window.outputs.active == 'true'
+        run: |
+          repo="$RUNNER_TEMP/results"
+          test "$(git -C "$repo" rev-parse HEAD)" = "$(git ls-remote --exit-code origin refs/heads/spy-v23-results | cut -f1)"
+          git -C "$repo" diff --exit-code HEAD -- spy-v23/
+          git -C "$repo" ls-files --error-unmatch spy-v23/events.jsonl spy-v23/README.md
+          PYTHONPATH=spy-v22 python3 -B - <<'PY'
+          import os
+          from pathlib import Path
+          from decimal import Decimal as D
+          from forward import cloud, finished
+          cloud.BOOK = Path(os.environ["RUNNER_TEMP"]) / "results/spy-v23/events.jsonl"
+          rows, digest = cloud.history()
+          done = finished(rows)
+          orders = {}
+          for row in rows:
+              date = row["observed"][:10]
+              if row["event"] == "signal":
+                  assert date not in orders, date
+                  orders[date] = row["order"]
+              if row["event"] == "entry":
+                  cap = orders[date]
+                  moved = (row["entry"] - cap["reference"])*cap["side"]
+                  factor = 4 if moved>=cap["gain"]-1e-9 else 2 if moved>cap["gain"]/2+1e-9 else 1
+                  assert row["order"] == dict(cap,shares=max(1,cap["shares"]//factor)), date
+                  orders[date] = row["order"]
+              if row["event"] == "closed":
+                  bill = cloud.costs(orders[date], row["entry"], row["exit"], row["reason"], date)
+                  assert all(row[k] == v for k, v in bill.items()), date
+                  gross, fees, slip, net = (D(str(row[k])) for k in ("gross_before_costs","fees","slippage","net"))
+                  assert gross - fees - slip == net, date
+          print(len(done), "completed sessions", len(orders), "signals", digest)
+          PY
+      - name: Deliver trade alerts and weekly results
+        if: always() && steps.window.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B spy-v23/forward.py alerts
+      - name: Preserve journal on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: spy-v23-journal-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/results/spy-v23/events.jsonl
+            ${{ runner.temp }}/results/spy-v23/README.md
+          if-no-files-found: warn
