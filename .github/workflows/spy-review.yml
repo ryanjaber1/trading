@@ -1,0 +1,61 @@
+name: SPY paper review
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/spy-review.yml
+      - spy-review/*.py
+  workflow_dispatch:
+  schedule:
+    - cron: '23 16 * * 1-5'
+      timezone: America/New_York
+
+permissions:
+  contents: write
+concurrency:
+  group: spy-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.repository == 'ryanjaber1/trading' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Check eight journals and publish the paper review
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(TZ=America/New_York date +%Y%m%d)" -gt 20270702 && "$GITHUB_EVENT_NAME" == schedule ]]; then exit 0; fi
+          cp spy-v19/events.jsonl "$RUNNER_TEMP/v19.jsonl"
+          for v in 22 23 24 25 26 27 28; do
+            if git fetch --quiet --depth=1 origin "refs/heads/spy-v$v-results"; then
+              git show "FETCH_HEAD:spy-v$v/events.jsonl" > "$RUNNER_TEMP/v$v.jsonl" || echo "::warning::Missing V$v journal"
+            fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          ref=refs/heads/spy-review-results
+          repo="$RUNNER_TEMP/review"
+          if [[ -n "$(git ls-remote --heads origin "$ref")" ]]; then
+            git fetch --depth=1 origin "$ref"
+            base=$(git rev-parse FETCH_HEAD)
+          else
+            base=$(git commit-tree "$(git mktree </dev/null)" -m "Initialize SPY paper review")
+          fi
+          git worktree add --detach "$repo" "$base"
+          python3 -B spy-review/report.py
+          cat "$repo/README.md" >> "$GITHUB_STEP_SUMMARY"
+          git -C "$repo" add README.md
+          if ! git -C "$repo" diff --cached --quiet; then
+            git -C "$repo" commit -m "Update SPY forward paper review"
+            git -C "$repo" push origin "HEAD:$ref"
+          fi
+          test "$(git -C "$repo" rev-parse HEAD)" = "$(git ls-remote --exit-code origin "$ref" | cut -f1)"
+          if [[ -f "$RUNNER_TEMP/review-gaps" ]]; then
+            echo "::error::Incomplete or invalid paper sessions. See the review summary."
+            exit 1
+          fi
