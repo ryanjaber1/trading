@@ -1,0 +1,98 @@
+name: SPY V31 paper test
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/spy-v31-paper.yml
+      - spy-v31/*.py
+  workflow_dispatch:
+  schedule:
+    - cron: '45 8 * * 1-5'
+      timezone: America/New_York
+    - cron: '4 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '45 14 * * 1-5'
+      timezone: America/New_York
+
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: spy-v31-paper
+  cancel-in-progress: false
+
+jobs:
+  forward:
+    if: github.repository == 'ryanjaber1/trading' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check test window
+        id: window
+        run: |
+          today=$(TZ=America/New_York date +%Y%m%d)
+          if [[ "$today" -le 20270702 ]]; then echo "active=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v6
+        if: steps.window.outputs.active == 'true'
+        with:
+          ref: main
+      - name: Check V31 rules and open the separate journal
+        id: journal
+        if: steps.window.outputs.active == 'true'
+        run: |
+          sha256sum -c - <<'SHA'
+          8176169662e0897e68a5d0b42a37b6f9c2d3b440ea8e7d5d72b3e941f4b72e9c  spy-v31/forward.py
+          24007609d9b0b6fc471c145adb82081bc0798889f977ccfc41a86dd1162a5db3  spy-v30/forward.py
+          9163a4214062ac7a3e1e66a2c6cb2c49dbe7167c079457f5c12418f7fa4b1286  spy-v28/forward.py
+          f4e699955398d66257c3fd9513c3055ac7b10fe55eaa328dbcbcba0465f53136  spy-v22/forward.py
+          603df86a9d042458c58a4be84bc9a615fcd04348812899807a9e740f7660317d  spy-v19/cloud.py
+          8ed3adf7d29b7b67576618f91a3c533761438cba817f91e7fc72549613ebeb7b  spy-v19/notify.py
+          SHA
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ref=refs/heads/spy-v31-results
+          current=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$current" ]]; then
+            git fetch --depth=1 origin "$ref"
+            base=FETCH_HEAD
+            git cat-file -e FETCH_HEAD:spy-v31/events.jsonl
+          else
+            test "$GITHUB_EVENT_NAME" != schedule
+            base=$(git commit-tree "$(git mktree </dev/null)" -m "Initialize V31 paper journal")
+          fi
+          git worktree add --detach "$RUNNER_TEMP/results" "$base"
+      - name: Check feed or observe SPY
+        if: steps.window.outputs.active == 'true'
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          case "$SCHEDULE" in
+            '45 8 * * 1-5'|'4 9 * * 1-5') mode=schedule ;;
+            '45 14 * * 1-5') mode=refresh ;;
+            *) mode=probe ;;
+          esac
+          python3 -u spy-v31/forward.py "$mode"
+      - name: Verify published journal, delay and costs
+        id: verify
+        if: always() && steps.journal.outcome == 'success'
+        run: |
+          repo="$RUNNER_TEMP/results"
+          test "$(git -C "$repo" rev-parse HEAD)" = "$(git ls-remote --exit-code origin refs/heads/spy-v31-results | cut -f1)"
+          git -C "$repo" diff --exit-code HEAD -- spy-v31/
+          git -C "$repo" ls-files --error-unmatch spy-v31/events.jsonl spy-v31/README.md
+          python3 spy-v31/forward.py verify
+          cat "$repo/spy-v31/README.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Deliver paper close, gap and weekly alerts
+        if: always() && steps.verify.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 spy-v31/forward.py alerts
+      - name: Preserve journal on failure
+        if: failure() && steps.journal.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: spy-v31-journal-${{ github.run_id }}
+          path: ${{ runner.temp }}/results/spy-v31/
+          retention-days: 7
