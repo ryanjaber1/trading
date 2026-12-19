@@ -1,0 +1,91 @@
+name: SPY V30 paper test
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/spy-v30-paper.yml
+      - spy-v30/*.py
+  workflow_dispatch:
+  schedule:
+    - cron: '29 8 * * 1-5'
+      timezone: America/New_York
+    - cron: '11 9 * * 1-5'
+      timezone: America/New_York
+    - cron: '29 14 * * 1-5'
+      timezone: America/New_York
+
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: spy-v30-paper
+  cancel-in-progress: false
+
+jobs:
+  forward:
+    if: github.repository == 'ryanjaber1/trading' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check test window
+        id: window
+        run: |
+          today=$(TZ=America/New_York date +%Y%m%d)
+          if [[ "$today" -le 20270702 ]]; then echo "active=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v6
+        if: steps.window.outputs.active == 'true'
+        with:
+          ref: main
+      - name: Check V30 rules and open the separate journal
+        id: journal
+        if: steps.window.outputs.active == 'true'
+        run: |
+          echo "24007609d9b0b6fc471c145adb82081bc0798889f977ccfc41a86dd1162a5db3  spy-v30/forward.py" | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ref=refs/heads/spy-v30-results
+          current=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$current" ]]; then
+            git fetch --depth=1 origin "$ref"
+            base=FETCH_HEAD
+            git cat-file -e FETCH_HEAD:spy-v30/events.jsonl
+          else
+            test "$GITHUB_EVENT_NAME" != schedule
+            base=$(git commit-tree "$(git mktree </dev/null)" -m "Initialize V30 paper journal")
+          fi
+          git worktree add --detach "$RUNNER_TEMP/results" "$base"
+      - name: Check feed or observe SPY
+        if: steps.window.outputs.active == 'true'
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          case "$SCHEDULE" in
+            '29 8 * * 1-5'|'11 9 * * 1-5') mode=schedule ;;
+            '29 14 * * 1-5') mode=refresh ;;
+            *) mode=probe ;;
+          esac
+          python3 -u spy-v30/forward.py "$mode"
+      - name: Verify published journal, delay and costs
+        id: verify
+        if: always() && steps.journal.outcome == 'success'
+        run: |
+          repo="$RUNNER_TEMP/results"
+          test "$(git -C "$repo" rev-parse HEAD)" = "$(git ls-remote --exit-code origin refs/heads/spy-v30-results | cut -f1)"
+          git -C "$repo" diff --exit-code HEAD -- spy-v30/
+          git -C "$repo" ls-files --error-unmatch spy-v30/events.jsonl spy-v30/README.md
+          python3 spy-v30/forward.py verify
+          cat "$repo/spy-v30/README.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Deliver paper close, gap and weekly alerts
+        if: always() && steps.verify.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 spy-v30/forward.py alerts
+      - name: Preserve journal on failure
+        if: failure() && steps.journal.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: spy-v30-journal-${{ github.run_id }}
+          path: ${{ runner.temp }}/results/spy-v30/
+          retention-days: 7
