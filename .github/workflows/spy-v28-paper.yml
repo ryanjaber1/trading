@@ -9,6 +9,8 @@ on:
   schedule:
     - cron: '33 8 * * 1-5'
       timezone: America/New_York
+    - cron: '7 9 * * 1-5'
+      timezone: America/New_York
     - cron: '33 14 * * 1-5'
       timezone: America/New_York
 
@@ -85,7 +87,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [[ "$SCHEDULE" == "33 8 * * 1-5" ]]; then
+          if [[ "$SCHEDULE" == "33 8 * * 1-5" || "$SCHEDULE" == "7 9 * * 1-5" ]]; then
             python3 -u spy-v28/forward.py schedule
           elif [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
             python3 -u spy-v28/forward.py refresh
