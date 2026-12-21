@@ -2,9 +2,9 @@
 
 **0 closed · 0 signals · pending net · pending wins · undefined profit factor**
 
-Last recorded event **probe** at 2026-12-19T12:04:32.721006-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v32-paper.yml) · [Journal](events.jsonl)
+Last recorded event **start** at 2026-12-21T16:51:34.277752-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v32-paper.yml) · [Journal](events.jsonl)
 
-0 of 0 due sessions complete as of this update. Missing or incomplete dates include none so far. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+0 of 1 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -35,7 +35,8 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V32 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `d75a514091c7fc2c301f860694e329821dde40ec901745394c2c12c1596552e1`
+Journal SHA-256 `40b203b26f7412081740302a0da2aedbcd3242994397a45bf96e9f78c591fe4f`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
+| 2026-12-21 | start |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/50907692083) |
