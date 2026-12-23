@@ -2,7 +2,7 @@
 
 **0 closed · 0 signals · pending net · pending wins · undefined profit factor**
 
-Last recorded event **probe** at 2026-12-22T20:35:38.825417-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v25-paper.yml) · [Journal](events.jsonl)
+Last recorded event **start** at 2026-12-23T08:40:25.191830-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v25-paper.yml) · [Journal](events.jsonl)
 
 0 of 2 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -38,9 +38,10 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V25 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `e2dadc4c8defdcb4390a1990d97566faecc8e9d42ce9a6053e59d4b686fb3351`
+Journal SHA-256 `c07637d00368a085f308af07bd3e596b56089499a5f40ceab99d205e27a92544`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
+| 2026-12-23 | start |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51331935777) |
 | 2026-12-22 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/51156620370) |
 | 2026-12-21 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/50907826762) |
