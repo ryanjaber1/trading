@@ -5,6 +5,11 @@ on:
     paths:
       - .github/workflows/spy-v23-paper.yml
       - spy-v23/*.py
+  workflow_call:
+    inputs:
+      observe:
+        type: boolean
+        default: false
   workflow_dispatch:
   schedule:
     - cron: '43 8 * * 1-5'
@@ -58,7 +63,7 @@ jobs:
         if: steps.window.outputs.active == 'true'
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-          SCHEDULE: ${{ github.event.schedule }}
+          SCHEDULE: ${{ inputs.observe && '43 8 * * 1-5' || github.event.schedule }}
         run: |
           if [[ "$SCHEDULE" == "43 8 * * 1-5" ]]; then
             python3 -u spy-v23/forward.py schedule

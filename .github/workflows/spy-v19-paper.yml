@@ -5,6 +5,11 @@ on:
     paths:
       - .github/workflows/spy-v19-paper.yml
       - spy-v19/*.py
+  workflow_call:
+    inputs:
+      observe:
+        type: boolean
+        default: false
   workflow_dispatch:
   schedule:
     - cron: '37 8 * * 1-5'
@@ -38,7 +43,7 @@ jobs:
         if: steps.window.outputs.active == 'true'
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-          SCHEDULE: ${{ github.event.schedule }}
+          SCHEDULE: ${{ inputs.observe && '37 8 * * 1-5' || github.event.schedule }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,0 +1,149 @@
+name: SPY early start
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/spy-early.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0,3,6,8 * * 1-5'
+      timezone: America/New_York
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  start:
+    if: github.repository == 'ryanjaber1/trading' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 230
+    concurrency:
+      group: spy-early-clock
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    outputs:
+      observe: ${{ steps.clock.outputs.observe }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check trading calendar and premarket start
+        id: clock
+        env:
+          PYTHONPATH: spy-v19
+        run: |
+          python3 -B - <<'PY'
+          import datetime as dt
+          import os
+          import time
+          import V19Paper as paper
+
+          days = set(paper.sessions())
+
+          def delay(now):
+              if now.date().isoformat() not in days or not dt.time(5) <= now.time() < dt.time(9, 33):
+                  return None
+              wake = now.replace(hour=8, minute=40, second=0, microsecond=0)
+              return max(0, (wake-now).total_seconds())
+
+          for date in ("2026-12-23", "2027-03-15"):
+              day = dt.datetime.fromisoformat(date).replace(tzinfo=paper.sf.NY)
+              assert delay(day.replace(hour=4, minute=59)) is None
+              assert delay(day.replace(hour=5)) == 13200
+              assert delay(day.replace(hour=6, minute=17)) == 8580
+              assert delay(day.replace(hour=8, minute=40)) == 0
+              assert delay(day.replace(hour=9, minute=32)) == 0
+              assert delay(day.replace(hour=9, minute=33)) is None
+              assert delay(day.replace(hour=15, minute=2)) is None
+          assert delay(dt.datetime(2026,12,25,8,17)) is None
+          assert delay(dt.datetime(2026,12,26,8,17)) is None
+          now = paper.now()
+          wait = delay(now)
+          print(f"Clock checks passed at {now.isoformat()}. Seconds to launch = {wait}", flush=True)
+          if os.environ["GITHUB_EVENT_NAME"] == "schedule" and wait is not None:
+              time.sleep(wait)
+              current = paper.now()
+              if current.date() != now.date() or delay(current) != 0:
+                  raise RuntimeError("Outside premarket launch window")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("observe=true", file=out)
+          PY
+
+  v19:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v19-paper.yml
+    with:
+      observe: true
+
+  v22:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v22-paper.yml
+    with:
+      observe: true
+
+  v23:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v23-paper.yml
+    with:
+      observe: true
+
+  v24:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v24-paper.yml
+    with:
+      observe: true
+
+  v25:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v25-paper.yml
+    with:
+      observe: true
+
+  v26:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v26-paper.yml
+    with:
+      observe: true
+
+  v27:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v27-paper.yml
+    with:
+      observe: true
+
+  v28:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v28-paper.yml
+    with:
+      observe: true
+
+  v30:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v30-paper.yml
+    with:
+      observe: true
+
+  v31:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v31-paper.yml
+    with:
+      observe: true
+
+  v32:
+    needs: start
+    if: needs.start.outputs.observe == 'true'
+    uses: ./.github/workflows/spy-v32-paper.yml
+    with:
+      observe: true

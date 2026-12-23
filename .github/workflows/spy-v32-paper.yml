@@ -5,6 +5,11 @@ on:
     paths:
       - .github/workflows/spy-v32-paper.yml
       - spy-v32/*.py
+  workflow_call:
+    inputs:
+      observe:
+        type: boolean
+        default: false
   workflow_dispatch:
   schedule:
     - cron: '42 8 * * 1-5'
@@ -67,7 +72,7 @@ jobs:
       - name: Check feed or observe SPY
         if: steps.window.outputs.active == 'true'
         env:
-          SCHEDULE: ${{ github.event.schedule }}
+          SCHEDULE: ${{ inputs.observe && '42 8 * * 1-5' || github.event.schedule }}
         run: |
           case "$SCHEDULE" in
             '42 8 * * 1-5'|'8 9 * * 1-5') mode=schedule ;;
