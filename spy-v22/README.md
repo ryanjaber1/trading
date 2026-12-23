@@ -4,7 +4,7 @@
 
 Last recorded event **flat** at 2026-12-23T11:15:20.196217-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v22-paper.yml) · [Journal](events.jsonl)
 
-0 of 2 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+1 of 3 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,7 +16,7 @@ The frozen V22 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Comparison on completed sessions
 
-Both finished 0 sessions. V19 alone finished 0. V22 alone finished 1. Each runner samples independently. Flat days count toward coverage. The afternoon refresh picks up later V19 closes.
+Both finished 1 sessions. V19 alone finished 0. V22 alone finished 0. Each runner samples independently. Flat days count toward coverage. The afternoon refresh picks up later V19 closes.
 
 - V19 · No closed trades on shared sessions
 - V22 · No closed trades on shared sessions
