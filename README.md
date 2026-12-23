@@ -1,14 +1,15 @@
 # SPY forward paper review
 
-Updated 2026-12-21 21:44 ET · 2026-12-21 through 2027-06-30 · 1 sessions due · 129 remaining.
+Updated 2026-12-22 20:28 ET · 2026-12-21 through 2027-06-30 · 2 sessions due · 128 remaining.
 
 **Simulations only.** No broker executions. Probes and backtests never count. Each version trades independently on the same ETF. Do not add profits across versions.
 
 ## Session checks
 
 - 2026-12-21 · incomplete or unordered · V19, V22, V23, V24, V25, V26, V27, V28
+- 2026-12-22 · incomplete or unordered · V19, V22, V23, V24, V25, V26, V27, V28
 
-## All completed sessions · 1 scheduled dates
+## All completed sessions · 2 scheduled dates
 
 | Journal | Valid days | Trades | Win rate | PF | Net $ | Max DD $ | Fees $ | Slip $ | Net at 2× slip $ | Avg delay |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -34,7 +35,7 @@ Updated 2026-12-21 21:44 ET · 2026-12-21 through 2027-06-30 · 1 sessions due �
 | [V27](https://github.com/ryanjaber1/trading/tree/spy-v27-results/spy-v27) | 0 | 0 | — | — | — | — | — | — | — | — |
 | [V28](https://github.com/ryanjaber1/trading/tree/spy-v28-results/spy-v28) | 0 | 0 | — | — | — | — | — | — | — | — |
 
-## This week · 1 scheduled dates
+## This week · 2 scheduled dates
 
 | Journal | Valid days | Trades | Win rate | PF | Net $ | Max DD $ | Fees $ | Slip $ | Net at 2× slip $ | Avg delay |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
