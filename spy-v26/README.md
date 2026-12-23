@@ -4,7 +4,7 @@
 
 Last recorded event **flat** at 2026-12-23T11:20:20.195633-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v26-paper.yml) · [Journal](events.jsonl)
 
-0 of 2 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+1 of 3 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,13 +16,13 @@ The frozen V26 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Same-session comparison
 
-All six finished 0 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
+All six finished 1 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
 
-- V19 · 0 sessions overall · No trades on shared days
-- V22 · 0 sessions overall · No trades on shared days
-- V23 · 0 sessions overall · No trades on shared days
-- V24 · 0 sessions overall · No trades on shared days
-- V25 · 0 sessions overall · No trades on shared days
+- V19 · 1 sessions overall · No trades on shared days
+- V22 · 1 sessions overall · No trades on shared days
+- V23 · 1 sessions overall · No trades on shared days
+- V24 · 1 sessions overall · No trades on shared days
+- V25 · 1 sessions overall · No trades on shared days
 - V26 · 1 sessions overall · No trades on shared days
 
 V26 starts from V24. Four setups use $125 planned risk, 0.50% stops and 0.10% base targets. Gap fade shorts at 9:45 ET on V25’s gap reversal. Drift buy goes long at 10:55 after a gap down larger than the opening five-minute range, an opening range below 75% of its 30-session median and price over 0.10% below session VWAP. Grind buys at 11:10 after a prior session gain of 0% to below 0.50%, a first range at least 125% of its median and a 15-minute rise of 0% to below 0.10%. Stretch shorts at 11:20 after a ten-session gain of at least 1%, first volume at least 120% of median and a five-minute rise of at least 0.05%. Earlier signals and V24 ties take priority. Noon exit.
