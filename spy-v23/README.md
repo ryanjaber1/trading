@@ -2,7 +2,7 @@
 
 **0 closed · 1 signals · pending net · pending wins · undefined profit factor**
 
-Last recorded event **signal** at 2026-12-24T10:15:20.182105-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v23-paper.yml) · [Journal](events.jsonl)
+Last recorded event **entry** at 2026-12-24T10:16:20.010844-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v23-paper.yml) · [Journal](events.jsonl)
 
 1 of 3 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -34,11 +34,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V23 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `ce6efd4d11a6153018080eb60f26d66f6b982aedd2fdb46fb2d8a617f656aac7`
+Journal SHA-256 `eec8597470cfb04d7e87b968a6fea150b2777a43983d4e2350929dbec8d32874`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-24 | signal | Long | 33 |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
+| 2026-12-24 | entry | Long | 33 | 739.64 |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
 | 2026-12-23 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51331935777) |
 | 2026-12-22 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/51155964378) |
 | 2026-12-21 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/50907437410) |
