@@ -1,8 +1,8 @@
 # SPY V32 · cloud paper test
 
-**0 closed · 1 signals · pending net · pending wins · undefined profit factor**
+**1 closed · 1 signals · $30.40 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **entry** at 2026-12-24T10:17:20.130105-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v32-paper.yml) · [Journal](events.jsonl)
+Last recorded event **closed** at 2026-12-24T11:26:20.062628-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v32-paper.yml) · [Journal](events.jsonl)
 
 1 of 3 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -20,12 +20,13 @@ Pending through June 30, 2027. No early promotion.
 
 V31 signals take priority. When still flat at 12:15 ET, V32 checks a long pullback. Both use the same feed, two-cent adverse fills and modeled fees here. Separate V31 runs can differ. One position per day. Backup at 9:08 ET. No broker orders.
 
-- V31 signals · No closes
+- V31 signals · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $30.40** · fees $1.94 · slippage $1.32
 - Added signals · No closes
 - Midday trend dip · No closes
 
 | Day | Setup | Delay | Fees | Slip in fills | Net USD |
 |---|---|---:|---:|---:|---:|
+| 2026-12-24 | Push | 134s | 1.94 | 1.32 | 30.40 |
 
 ## Estimated costs in USD
 
@@ -35,11 +36,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V32 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `8a4c0ef38723190456b436a53cb76ebd340de24119c746663cd92793dc167f05`
+Journal SHA-256 `b1ec618623671e81e85496c2fa6c81f054a50e39d6d93847f34b43221ddae11a`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-24 | entry | Long | 66 | 739.93 |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
+| 2026-12-24 | closed | Long | 66 | 739.93 | 740.42 | 1.94 | 30.4 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
 | 2026-12-23 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51331935777) |
 | 2026-12-22 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/51156289344) |
 | 2026-12-21 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/50907692083) |
