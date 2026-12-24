@@ -4,7 +4,7 @@
 
 Last recorded event **closed** at 2026-12-24T11:26:20.023900-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v25-paper.yml) · [Journal](events.jsonl)
 
-1 of 3 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+2 of 4 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,13 +16,13 @@ The frozen V25 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Same-session comparison
 
-All five finished 1 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
+All five finished 2 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
 
-- V19 · 1 sessions overall · No trades on shared days
-- V22 · 1 sessions overall · No trades on shared days
-- V23 · 1 sessions overall · No trades on shared days
-- V24 · 1 sessions overall · No trades on shared days
-- V25 · 2 sessions overall · No trades on shared days
+- V19 · 2 sessions overall · No trades on shared days
+- V22 · 2 sessions overall · No trades on shared days
+- V23 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
+- V24 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
+- V25 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
 
 V25 adds two entries when flat. Fade shorts at 9:45 ET after a gap of 0.25% to below 0.50%, a prior five-session gain of at least 1% and a first five-minute return below −0.10%. Dip buys at 11:15 ET after a gap of at least 0.50%, opening volume below its 30-session median and a last five-minute return below −0.05% measured close to close. V24 signals take priority at the same time. Both additions risk up to $125 with 0.50% stops and 0.10% base targets. One trade per session, noon exit. Dip had no qualifying 2024–25 trades.
 
