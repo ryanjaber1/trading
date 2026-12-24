@@ -4,7 +4,7 @@
 
 Last recorded event **closed** at 2026-12-24T11:26:20.089115-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v27-paper.yml) · [Journal](events.jsonl)
 
-1 of 3 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+2 of 4 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,15 +16,15 @@ The frozen V27 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Same-session comparison
 
-All seven finished 1 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
+All seven finished 2 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
 
-- V19 · 1 sessions overall · No trades on shared days
-- V22 · 1 sessions overall · No trades on shared days
-- V23 · 1 sessions overall · No trades on shared days
-- V24 · 1 sessions overall · No trades on shared days
-- V25 · 1 sessions overall · No trades on shared days
-- V26 · 1 sessions overall · No trades on shared days
-- V27 · 2 sessions overall · No trades on shared days
+- V19 · 2 sessions overall · No trades on shared days
+- V22 · 2 sessions overall · No trades on shared days
+- V23 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
+- V24 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
+- V25 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
+- V26 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $49.54** · fees $1.94 · slippage $0.66
+- V27 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $46.90** · fees $1.94 · slippage $0.66
 
 V27 keeps V27, with two new chances on days still flat. Weak bounce shorts at 10:30 ET when the five-session return is below -1%, opening five-minute volume is at least 120% of its median, price is above the open and the last five minutes gained at least 0.05%. Gap dip buys at 11:15 after a gap of at least 0.50%, opening volume below median and a five-minute decline over 0.05%. V27 has priority on simultaneous signals. Both additions use $125 base risk, a 0.50% stop and a 0.10% base target. One entry per session. Noon exit.
 
