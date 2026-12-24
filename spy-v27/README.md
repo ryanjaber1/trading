@@ -1,8 +1,8 @@
 # SPY V27 · cloud paper test
 
-**0 closed · 1 signals · pending net · pending wins · undefined profit factor**
+**1 closed · 1 signals · $46.90 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **entry** at 2026-12-24T10:16:20.079446-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v27-paper.yml) · [Journal](events.jsonl)
+Last recorded event **closed** at 2026-12-24T11:26:20.089115-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v27-paper.yml) · [Journal](events.jsonl)
 
 1 of 3 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -24,7 +24,7 @@ All seven finished 1 sessions. Flat days count toward coverage. Each runner samp
 - V24 · 1 sessions overall · No trades on shared days
 - V25 · 1 sessions overall · No trades on shared days
 - V26 · 1 sessions overall · No trades on shared days
-- V27 · 1 sessions overall · No trades on shared days
+- V27 · 2 sessions overall · No trades on shared days
 
 V27 keeps V27, with two new chances on days still flat. Weak bounce shorts at 10:30 ET when the five-session return is below -1%, opening five-minute volume is at least 120% of its median, price is above the open and the last five minutes gained at least 0.05%. Gap dip buys at 11:15 after a gap of at least 0.50%, opening volume below median and a five-minute decline over 0.05%. V27 has priority on simultaneous signals. Both additions use $125 base risk, a 0.50% stop and a 0.10% base target. One entry per session. Noon exit.
 
@@ -40,11 +40,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V27 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `835c32af3e4243436ca970e1744b50d139e74937164109eaefbccb6475f217bb`
+Journal SHA-256 `a6d409da12ed89f1c2cb8409f01e59986b895622ed4213e92f785da521f4ea8f`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-24 | entry | Long | 66 | 739.68 |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
+| 2026-12-24 | closed | Long | 66 | 739.68 | 740.42 | 1.94 | 46.9 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
 | 2026-12-23 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51331935777) |
 | 2026-12-22 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/51157264273) |
 | 2026-12-21 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/50908179790) |
