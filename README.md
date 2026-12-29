@@ -1,6 +1,6 @@
 # SPY forward paper review
 
-Updated 2026-12-25 20:20 ET · 2026-12-21 through 2027-06-30 · 4 sessions due · 126 remaining.
+Updated 2026-12-28 22:46 ET · 2026-12-21 through 2027-06-30 · 4 sessions due · 126 remaining.
 
 **Simulations only.** No broker executions. Probes and backtests never count. Each version trades independently on the same ETF. Do not add profits across versions.
 
@@ -35,18 +35,18 @@ Updated 2026-12-25 20:20 ET · 2026-12-21 through 2027-06-30 · 4 sessions due �
 | [V27](https://github.com/ryanjaber1/trading/tree/spy-v27-results/spy-v27) | 2 | 1 | 100.0% | — | 46.90 | 0.00 | 1.94 | 0.66 | 46.24 | 73s |
 | [V28](https://github.com/ryanjaber1/trading/tree/spy-v28-results/spy-v28) | 2 | 1 | 100.0% | — | 38.32 | 0.00 | 1.94 | 0.66 | 37.66 | 78s |
 
-## This week · 4 scheduled dates
+## This week · 0 scheduled dates
 
 | Journal | Valid days | Trades | Win rate | PF | Net $ | Max DD $ | Fees $ | Slip $ | Net at 2× slip $ | Avg delay |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [V19](https://github.com/ryanjaber1/trading/tree/main/spy-v19) | 2 | 0 | — | — | — | — | — | — | — | — |
-| [V22](https://github.com/ryanjaber1/trading/tree/spy-v22-results/spy-v22) | 2 | 0 | — | — | — | — | — | — | — | — |
-| [V23](https://github.com/ryanjaber1/trading/tree/spy-v23-results/spy-v23) | 2 | 1 | 100.0% | — | 24.42 | 0.00 | 1.32 | 0.33 | 24.09 | 70s |
-| [V24](https://github.com/ryanjaber1/trading/tree/spy-v24-results/spy-v24) | 2 | 1 | 100.0% | — | 42.28 | 0.00 | 1.94 | 0.66 | 41.62 | 76s |
-| [V25](https://github.com/ryanjaber1/trading/tree/spy-v25-results/spy-v25) | 2 | 1 | 100.0% | — | 38.32 | 0.00 | 1.94 | 0.66 | 37.66 | 78s |
-| [V26](https://github.com/ryanjaber1/trading/tree/spy-v26-results/spy-v26) | 2 | 1 | 100.0% | — | 49.54 | 0.00 | 1.94 | 0.66 | 48.88 | 70s |
-| [V27](https://github.com/ryanjaber1/trading/tree/spy-v27-results/spy-v27) | 2 | 1 | 100.0% | — | 46.90 | 0.00 | 1.94 | 0.66 | 46.24 | 73s |
-| [V28](https://github.com/ryanjaber1/trading/tree/spy-v28-results/spy-v28) | 2 | 1 | 100.0% | — | 38.32 | 0.00 | 1.94 | 0.66 | 37.66 | 78s |
+| [V19](https://github.com/ryanjaber1/trading/tree/main/spy-v19) | 0 | 0 | — | — | — | — | — | — | — | — |
+| [V22](https://github.com/ryanjaber1/trading/tree/spy-v22-results/spy-v22) | 0 | 0 | — | — | — | — | — | — | — | — |
+| [V23](https://github.com/ryanjaber1/trading/tree/spy-v23-results/spy-v23) | 0 | 0 | — | — | — | — | — | — | — | — |
+| [V24](https://github.com/ryanjaber1/trading/tree/spy-v24-results/spy-v24) | 0 | 0 | — | — | — | — | — | — | — | — |
+| [V25](https://github.com/ryanjaber1/trading/tree/spy-v25-results/spy-v25) | 0 | 0 | — | — | — | — | — | — | — | — |
+| [V26](https://github.com/ryanjaber1/trading/tree/spy-v26-results/spy-v26) | 0 | 0 | — | — | — | — | — | — | — | — |
+| [V27](https://github.com/ryanjaber1/trading/tree/spy-v27-results/spy-v27) | 0 | 0 | — | — | — | — | — | — | — | — |
+| [V28](https://github.com/ryanjaber1/trading/tree/spy-v28-results/spy-v28) | 0 | 0 | — | — | — | — | — | — | — | — |
 
 ## How to read the results
 
