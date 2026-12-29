@@ -2,7 +2,7 @@
 
 **1 closed · 1 signals · $42.28 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **start** at 2026-12-29T08:40:13.095472-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v24-paper.yml) · [Journal](events.jsonl)
+Last recorded event **flat** at 2026-12-29T11:15:20.334739-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v24-paper.yml) · [Journal](events.jsonl)
 
 2 of 4 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -21,7 +21,7 @@ All four finished 2 sessions. Flat days count toward coverage. Each runner sampl
 - V19 · 2 sessions overall · No trades on shared days
 - V22 · 2 sessions overall · No trades on shared days
 - V23 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
-- V24 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
+- V24 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
 
 V24 adds two long entries when flat. Calm at 10:30 ET requires a prior five-session loss over 1%, an opening five-minute range under 0.15% and a first candle up 0% to below 0.10%. Rebound at 11:15 ET requires a first range at least 1.25 times its 30-session median, a two-session gain of at least 0.5% and a ten-session loss over 1%. Both use 0.50% stops, 0.10% base targets and $125 planned risk. Earlier signals and V23 ties take priority. One trade per session, noon exit.
 
@@ -37,11 +37,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V24 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `3e53772a544e7681c32184779e03060032f1c5935d61b629a9295952cd83cdf4`
+Journal SHA-256 `21e13bed4807fa5d9e47580307c1ec07131cbe5e599c43a8b5aecfee50a82a17`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-29 | start |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52532744426) |
+| 2026-12-29 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52532744426) |
 | 2026-12-24 | closed | Long | 66 | 739.75 | 740.42 | 1.94 | 42.28 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
 | 2026-12-23 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51331935777) |
 | 2026-12-22 | incomplete |  |  |  |  |  |  | Missed observation window | [log](https://github.com/ryanjaber1/trading/actions/runs/51156336003) |
