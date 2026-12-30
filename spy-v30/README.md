@@ -4,7 +4,7 @@
 
 Last recorded event **flat** at 2026-12-29T11:20:20.156562-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v30-paper.yml) · [Journal](events.jsonl)
 
-2 of 4 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+3 of 5 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
