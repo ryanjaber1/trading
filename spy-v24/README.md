@@ -4,7 +4,7 @@
 
 Last recorded event **flat** at 2026-12-29T11:15:20.334739-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v24-paper.yml) · [Journal](events.jsonl)
 
-2 of 4 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+3 of 5 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,11 +16,11 @@ The frozen V24 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Same-session comparison
 
-All four finished 2 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
+All four finished 3 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
 
-- V19 · 2 sessions overall · No trades on shared days
-- V22 · 2 sessions overall · No trades on shared days
-- V23 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
+- V19 · 3 sessions overall · No trades on shared days
+- V22 · 3 sessions overall · No trades on shared days
+- V23 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
 - V24 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
 
 V24 adds two long entries when flat. Calm at 10:30 ET requires a prior five-session loss over 1%, an opening five-minute range under 0.15% and a first candle up 0% to below 0.10%. Rebound at 11:15 ET requires a first range at least 1.25 times its 30-session median, a two-session gain of at least 0.5% and a ten-session loss over 1%. Both use 0.50% stops, 0.10% base targets and $125 planned risk. Earlier signals and V23 ties take priority. One trade per session, noon exit.
