@@ -4,7 +4,7 @@
 
 Last recorded event **flat** at 2026-12-29T11:20:20.222631-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v26-paper.yml) · [Journal](events.jsonl)
 
-2 of 4 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+3 of 5 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,13 +16,13 @@ The frozen V26 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Same-session comparison
 
-All six finished 2 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
+All six finished 3 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
 
-- V19 · 2 sessions overall · No trades on shared days
-- V22 · 2 sessions overall · No trades on shared days
-- V23 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
-- V24 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
-- V25 · 2 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
+- V19 · 3 sessions overall · No trades on shared days
+- V22 · 3 sessions overall · No trades on shared days
+- V23 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
+- V24 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
+- V25 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
 - V26 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $49.54** · fees $1.94 · slippage $0.66
 
 V26 starts from V24. Four setups use $125 planned risk, 0.50% stops and 0.10% base targets. Gap fade shorts at 9:45 ET on V25’s gap reversal. Drift buy goes long at 10:55 after a gap down larger than the opening five-minute range, an opening range below 75% of its 30-session median and price over 0.10% below session VWAP. Grind buys at 11:10 after a prior session gain of 0% to below 0.50%, a first range at least 125% of its median and a 15-minute rise of 0% to below 0.10%. Stretch shorts at 11:20 after a ten-session gain of at least 1%, first volume at least 120% of median and a five-minute rise of at least 0.05%. Earlier signals and V24 ties take priority. Noon exit.
