@@ -2,7 +2,7 @@
 
 **1 closed · 1 signals · $38.32 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **start** at 2026-12-30T08:40:13.908050-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v28-paper.yml) · [Journal](events.jsonl)
+Last recorded event **flat** at 2026-12-30T11:20:20.261411-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v28-paper.yml) · [Journal](events.jsonl)
 
 3 of 5 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -25,7 +25,7 @@ All eight finished 3 sessions. Flat days count toward coverage. Each runner samp
 - V25 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
 - V26 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $49.54** · fees $1.94 · slippage $0.66
 - V27 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $46.90** · fees $1.94 · slippage $0.66
-- V28 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
+- V28 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
 
 V28 keeps V27 and adds one short called Heavy reversal at 11:00 ET. It requires a prior two-session gain of at least 0.50%, opening five-minute volume at least 120% of the 30-session median and a completed five-minute close more than 0.25% below the session open. V27 has priority on simultaneous signals. The new setup uses $125 planned risk, a 0.50% stop and a 0.075% initial target. One trade per session, flat by noon.
 
@@ -41,11 +41,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V28 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `bf8f2dcb3ee9ae57c544f4f11ba6d225bc84c023a862d7c99f6fcfb05c612d12`
+Journal SHA-256 `090337bb7ce5330180784f497554f02a39612cd94868cd183223a2ad48c75b5f`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-30 | start |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52754479718) |
+| 2026-12-30 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52754479718) |
 | 2026-12-29 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52532744426) |
 | 2026-12-24 | closed | Long | 66 | 739.81 | 740.42 | 1.94 | 38.32 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
 | 2026-12-23 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51331935777) |
