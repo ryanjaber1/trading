@@ -4,7 +4,7 @@
 
 Last recorded event **flat** at 2026-12-30T11:15:20.164413-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v23-paper.yml) · [Journal](events.jsonl)
 
-3 of 5 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+4 of 6 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,10 +16,10 @@ The frozen V23 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Same-session comparison
 
-All three finished 3 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
+All three finished 4 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
 
-- V19 · 3 sessions overall · No trades on shared days
-- V22 · 3 sessions overall · No trades on shared days
+- V19 · 4 sessions overall · No trades on shared days
+- V22 · 4 sessions overall · No trades on shared days
 - V23 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
 
 V23 adds a 10:15 ET long after a moderate gap up and strong five-minute and 45-minute closes. It halves planned shares when the simulated price has already covered over half the base target and quarters them at or beyond the target. The entry event records the executed size used for fees and profit. The signal event preserves the original cap. Targets start from the signal close plus the base move and a penny in the trade direction, with a floor of 0.05% from entry. Noon exit. Paper only.
