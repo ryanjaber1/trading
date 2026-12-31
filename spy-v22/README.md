@@ -1,8 +1,8 @@
 # SPY V22 · cloud paper test
 
-**0 closed · 1 signals · pending net · pending wins · undefined profit factor**
+**1 closed · 1 signals · $53.54 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **entry** at 2026-12-31T09:46:20.012323-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v22-paper.yml) · [Journal](events.jsonl)
+Last recorded event **closed** at 2026-12-31T09:57:20.036010-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v22-paper.yml) · [Journal](events.jsonl)
 
 4 of 6 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -16,7 +16,7 @@ The frozen V22 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Comparison on completed sessions
 
-Both finished 4 sessions. V19 alone finished 0. V22 alone finished 0. Each runner samples independently. Flat days count toward coverage. The afternoon refresh picks up later V19 closes.
+Both finished 4 sessions. V19 alone finished 0. V22 alone finished 1. Each runner samples independently. Flat days count toward coverage. The afternoon refresh picks up later V19 closes.
 
 - V19 · No closed trades on shared sessions
 - V22 · No closed trades on shared sessions
@@ -33,11 +33,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V22 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `68040e42adba0d6d868cc678fdc62129996b87ee95f98c198c167787b72ea4d5`
+Journal SHA-256 `30feca9a9b8ff3dded1b630b5dd5f15fc93103e3947d1e820e045406e7795ae7`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-31 | entry | Long | 57 | 725.47 |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
+| 2026-12-31 | closed | Long | 57 | 725.47 | 726.44 | 1.75 | 53.54 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
 | 2026-12-30 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52754479718) |
 | 2026-12-29 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52532744426) |
 | 2026-12-24 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
