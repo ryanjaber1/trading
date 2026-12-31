@@ -4,7 +4,7 @@
 
 Last recorded event **flat** at 2026-12-30T11:20:20.261411-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v28-paper.yml) · [Journal](events.jsonl)
 
-3 of 5 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+4 of 6 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,15 +16,15 @@ The frozen V28 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Same-session comparison
 
-All eight finished 3 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
+All eight finished 4 sessions. Flat days count toward coverage. Each runner samples independently. The afternoon refresh picks up later closes.
 
-- V19 · 3 sessions overall · No trades on shared days
-- V22 · 3 sessions overall · No trades on shared days
-- V23 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
-- V24 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
-- V25 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
-- V26 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $49.54** · fees $1.94 · slippage $0.66
-- V27 · 3 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $46.90** · fees $1.94 · slippage $0.66
+- V19 · 4 sessions overall · No trades on shared days
+- V22 · 4 sessions overall · No trades on shared days
+- V23 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
+- V24 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
+- V25 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
+- V26 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $49.54** · fees $1.94 · slippage $0.66
+- V27 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $46.90** · fees $1.94 · slippage $0.66
 - V28 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
 
 V28 keeps V27 and adds one short called Heavy reversal at 11:00 ET. It requires a prior two-session gain of at least 0.50%, opening five-minute volume at least 120% of the 30-session median and a completed five-minute close more than 0.25% below the session open. V27 has priority on simultaneous signals. The new setup uses $125 planned risk, a 0.50% stop and a 0.075% initial target. One trade per session, flat by noon.
