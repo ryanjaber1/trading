@@ -1,8 +1,8 @@
 # SPY V26 · cloud paper test
 
-**1 closed · 2 signals · $49.54 net · 100.00% wins · undefined profit factor**
+**2 closed · 2 signals · $77.47 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **entry** at 2026-12-31T09:46:20.070871-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v26-paper.yml) · [Journal](events.jsonl)
+Last recorded event **closed** at 2026-12-31T09:57:20.039083-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v26-paper.yml) · [Journal](events.jsonl)
 
 4 of 6 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -23,7 +23,7 @@ All six finished 4 sessions. Flat days count toward coverage. Each runner sample
 - V23 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $24.42** · fees $1.32 · slippage $0.33
 - V24 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $42.28** · fees $1.94 · slippage $0.66
 - V25 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $38.32** · fees $1.94 · slippage $0.66
-- V26 · 4 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $49.54** · fees $1.94 · slippage $0.66
+- V26 · 5 sessions overall · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $49.54** · fees $1.94 · slippage $0.66
 
 V26 starts from V24. Four setups use $125 planned risk, 0.50% stops and 0.10% base targets. Gap fade shorts at 9:45 ET on V25’s gap reversal. Drift buy goes long at 10:55 after a gap down larger than the opening five-minute range, an opening range below 75% of its 30-session median and price over 0.10% below session VWAP. Grind buys at 11:10 after a prior session gain of 0% to below 0.50%, a first range at least 125% of its median and a 15-minute rise of 0% to below 0.10%. Stretch shorts at 11:20 after a ten-session gain of at least 1%, first volume at least 120% of median and a five-minute rise of at least 0.05%. Earlier signals and V24 ties take priority. Noon exit.
 
@@ -39,11 +39,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V26 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `61af7c8b3869208eaf5b167ec391dfda78df7c08c84489762990a29c146db530`
+Journal SHA-256 `e3839134a0fb70f47a036823244c6bf38a6211dce21a481a09cc4d1d3a791567`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-31 | entry | Long | 42 | 725.74 |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
+| 2026-12-31 | closed | Long | 42 | 725.74 | 726.44 | 1.47 | 27.93 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
 | 2026-12-30 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52754479718) |
 | 2026-12-29 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52532744426) |
 | 2026-12-24 | closed | Long | 66 | 739.641 | 740.421 | 1.94 | 49.54 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
