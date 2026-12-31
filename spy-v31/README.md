@@ -1,8 +1,8 @@
 # SPY V31 · cloud paper test
 
-**1 closed · 2 signals · $33.04 net · 100.00% wins · undefined profit factor**
+**2 closed · 2 signals · $35.76 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **entry** at 2026-12-31T09:47:20.124462-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v31-paper.yml) · [Journal](events.jsonl)
+Last recorded event **closed** at 2026-12-31T09:57:20.190391-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v31-paper.yml) · [Journal](events.jsonl)
 
 4 of 6 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -18,7 +18,7 @@ The frozen V31 Python rules evaluate closed five-minute SPY candles. At most one
 
 The [V30 signal](https://github.com/ryanjaber1/trading/tree/spy-v30-results/spy-v30) has priority. Only when it stays flat, V31 checks extra SPY setups at 11:20 and noon ET. One trade per day. New trades use $125 planned price risk, a 0.50% stop and a 0.075% base target. They tighten the target after twenty minutes and exit by 2 p.m. Only the added long setups skip the December 24 early close. The backup starts at 9:04 a.m. The final selection used historical results through October 2026. Check for incomplete sessions after 2:05 p.m. Same-run V30 signals use this runner's own quotes. A separately scheduled V30 can receive different prices. No orders are sent.
 
-- V30 signals · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $33.04** · fees $1.94 · slippage $0.66
+- V30 signals · 2/2 wins · 100.00% win rate · PF N/A (no losses) · **net $35.76** · fees $2.82 · slippage $0.76
 - Added signals · No closes
 - Light volume dip · No closes
 - Noon pause · No closes
@@ -26,6 +26,7 @@ The [V30 signal](https://github.com/ryanjaber1/trading/tree/spy-v30-results/spy-
 
 | Day | Setup | Delay | Fees | Slip in fills | Net USD |
 |---|---|---:|---:|---:|---:|
+| 2026-12-31 | 09:45 | 127s | 0.88 | 0.10 | 2.72 |
 | 2026-12-24 | Push | 133s | 1.94 | 0.66 | 33.04 |
 
 ## Estimated costs in USD
@@ -36,11 +37,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V31 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `dba290587a724c41470e098a40a765603d6a9ee23d77b3cc5153fb8e21626aef`
+Journal SHA-256 `156ecc7a340683a903ff0a68c40dd70b7d0cd3dbb820e4dfee01ac0beb88a721`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-31 | entry | Long | 10 | 726.082 |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
+| 2026-12-31 | closed | Long | 10 | 726.082 | 726.442 | 0.88 | 2.72 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
 | 2026-12-30 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52754479718) |
 | 2026-12-29 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52532744426) |
 | 2026-12-24 | closed | Long | 66 | 739.895 | 740.425 | 1.94 | 33.04 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
