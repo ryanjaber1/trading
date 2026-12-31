@@ -1,8 +1,8 @@
 # SPY V27 · cloud paper test
 
-**1 closed · 1 signals · $46.90 net · 100.00% wins · undefined profit factor**
+**1 closed · 2 signals · $46.90 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **start** at 2026-12-31T08:40:28.137517-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v27-paper.yml) · [Journal](events.jsonl)
+Last recorded event **signal** at 2026-12-31T09:45:20.167895-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v27-paper.yml) · [Journal](events.jsonl)
 
 4 of 6 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -40,11 +40,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V27 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `46fe747c16e61a74576c242863c6243d8bf05841c805de310bb96b2e015b9097`
+Journal SHA-256 `8c0d4ef5086bc1b9d48bd4db35a1b43fe4108805cab3942a54758401570fe5f0`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-31 | start |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
+| 2026-12-31 | signal | Long | 57 |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
 | 2026-12-30 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52754479718) |
 | 2026-12-29 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52532744426) |
 | 2026-12-24 | closed | Long | 66 | 739.68 | 740.42 | 1.94 | 46.9 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
