@@ -1,8 +1,8 @@
 # SPY V30 · cloud paper test
 
-**1 closed · 2 signals · $33.04 net · 100.00% wins · undefined profit factor**
+**2 closed · 2 signals · $37.06 net · 100.00% wins · undefined profit factor**
 
-Last recorded event **entry** at 2026-12-31T09:47:20.076724-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v30-paper.yml) · [Journal](events.jsonl)
+Last recorded event **closed** at 2026-12-31T09:57:20.134820-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v30-paper.yml) · [Journal](events.jsonl)
 
 4 of 6 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
@@ -21,10 +21,11 @@ V28 gets priority. After a morning without a signal, V30 can enter at 11:20 ET p
 The [V28 trial](https://github.com/ryanjaber1/trading/tree/spy-v28-results/spy-v28) uses a shorter delay. Quote timing and data gaps can also change performance. Paper only. No live orders.
 
 - Weekly pullback · No closes
-- V28 signals · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $33.04** · fees $1.94 · slippage $0.66
+- V28 signals · 2/2 wins · 100.00% win rate · PF N/A (no losses) · **net $37.06** · fees $2.82 · slippage $0.76
 
 | Date ET | Setup | Entry delay | Estimated fees | Slippage included | Net USD |
 |---|---|---:|---:|---:|---:|
+| 2026-12-31 | 09:45 | 137s | 0.88 | 0.10 | 4.02 |
 | 2026-12-24 | Push | 133s | 1.94 | 0.66 | 33.04 |
 
 ## Estimated costs in USD
@@ -35,11 +36,11 @@ Slippage stays in fill prices. Net equals signed fill difference times shares le
 
 Public records omit raw candle history. Each observation includes a digest of its inputs. The hash chain and run links help audit sequence. They cannot certify the feed or prove a broker fill. No orders, account connection, or real funds. Spreads, borrow, rejected orders and taxes can change results. [Simulation limitations](https://docs.alpaca.markets/docs/paper-trading). V30 was tuned on historical data. Evaluate after the entire window. Any missing session or fewer than 30 completed trades leaves the pilot inconclusive. A positive sample does not guarantee future gains.
 
-Journal SHA-256 `2f1c3530292a05cfcff3b1600016b40928d8d998b08e3760c6db3cc1e601ae74`
+Journal SHA-256 `729913fecf394bc41003f39210d8b8e3ffb299828d7edbf9fafbc3a5bb0d0635`
 
 | Session ET | Last event | Direction | Shares | Entry | Exit | Costs | Net | Detail | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
-| 2026-12-31 | entry | Long | 10 | 725.955 |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
+| 2026-12-31 | closed | Long | 10 | 725.955 | 726.445 | 0.88 | 4.02 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/52971153546) |
 | 2026-12-30 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52754479718) |
 | 2026-12-29 | flat |  |  |  |  |  |  |  | [log](https://github.com/ryanjaber1/trading/actions/runs/52532744426) |
 | 2026-12-24 | closed | Long | 66 | 739.895 | 740.425 | 1.94 | 33.04 | target | [log](https://github.com/ryanjaber1/trading/actions/runs/51586177319) |
