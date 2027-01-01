@@ -4,7 +4,7 @@
 
 Last recorded event **closed** at 2026-12-31T09:57:20.036010-05:00 Eastern. [Runs](https://github.com/ryanjaber1/trading/actions/workflows/spy-v22-paper.yml) · [Journal](events.jsonl)
 
-4 of 6 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
+5 of 7 due sessions complete as of this update. Missing or incomplete dates include 2026-12-21, 2026-12-22. Check the last timestamp against the latest session. An offline runner cannot update this page until another run starts.
 
 ## Fixed protocol
 
@@ -16,10 +16,10 @@ The frozen V22 Python rules evaluate closed five-minute SPY candles. At most one
 
 ## Comparison on completed sessions
 
-Both finished 4 sessions. V19 alone finished 0. V22 alone finished 1. Each runner samples independently. Flat days count toward coverage. The afternoon refresh picks up later V19 closes.
+Both finished 5 sessions. V19 alone finished 0. V22 alone finished 0. Each runner samples independently. Flat days count toward coverage. The afternoon refresh picks up later V19 closes.
 
-- V19 · No closed trades on shared sessions
-- V22 · No closed trades on shared sessions
+- V19 · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $60.38** · fees $1.75 · slippage $0.57
+- V22 · 1/1 wins · 100.00% win rate · PF N/A (no losses) · **net $53.54** · fees $1.75 · slippage $0.57
 
 [Frozen V22 rules](https://github.com/ryanjaber1/trading/blob/main/spy-v22/forward.py) · [V19 dashboard](https://github.com/ryanjaber1/trading/tree/main/spy-v19)
 
